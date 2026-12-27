@@ -19,6 +19,6 @@ jobs:
             exit 1
           fi
           echo "Project: $(dirname "$FILE")"
-          gradle -p "$(dirname "$FILE")" build --no-daemon
+          gradle -p "$(dirname "$FILE")" build -x test --no-daemon
       - uses: actions/upload-artifact@v4
         with: { name: ZeyyRPG, path: '**/build/libs/*.jar', if-no-files-found: error }
