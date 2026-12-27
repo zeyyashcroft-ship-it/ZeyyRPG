@@ -9,6 +9,16 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.0' }
-      - run: gradle build --no-daemon
+      - name: Cari project lalu build
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -oq "$z"; done
+          FILE=$(find . -name build.gradle -not -path './.git/*' | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "build.gradle tidak ada di repo. Isi repo:"
+            find . -not -path './.git*' | head -n 50
+            exit 1
+          fi
+          echo "Project: $(dirname "$FILE")"
+          gradle -p "$(dirname "$FILE")" build --no-daemon
       - uses: actions/upload-artifact@v4
-        with: { name: ZeyyRPG, path: build/libs/*.jar }
+        with: { name: ZeyyRPG, path: '**/build/libs/*.jar', if-no-files-found: error }
