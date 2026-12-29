@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ZeyyRPG-tahap6.zip -d src-zip
+      - run: unzip -o ZeyyRPG-tahap7.zip -d src-zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
