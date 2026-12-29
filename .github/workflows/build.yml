@@ -1,11 +1,11 @@
-name: Build ZeyyRPG
+name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q ZeyyRPG*.zip -d project
+      - run: unzip -o ZeyyRPG-tahap1.zip -d src-zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +13,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - run: gradle -p project assemble coreTest --stacktrace
+      - run: gradle build --no-daemon
+        working-directory: src-zip
       - uses: actions/upload-artifact@v4
         with:
           name: ZeyyRPG
-          path: project/build/libs/*.jar
+          path: src-zip/build/libs/*.jar
